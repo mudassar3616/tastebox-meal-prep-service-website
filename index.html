@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TasteBox Meal Prep — Practice Website</title>
+<meta name="description" content="Practice meal prep service website with menu filtering, a weekly plan builder and cart. Sample data only.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="logo" href="#">Taste<span>Box</span></a>
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+  <nav id="mainNav">
+    <a href="#menu">Menu</a><a href="#plan">Weekly Plan</a>
+    <a href="#how">How It Works</a><a href="#faq">FAQ</a>
+    <a href="#cart">Cart (<span id="cartCount">0</span>)</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <p class="eyebrow">Practice / sample website — not a real business</p>
+  <h1>Fresh, balanced meals — planned for your whole week.</h1>
+  <p>Pick your dishes, build a weekly plan and see the sample cost before you commit.</p>
+  <div class="hero-actions">
+    <a class="btn" href="#menu">Browse sample menu</a>
+    <a class="btn ghost" href="#plan">Build my plan</a>
+  </div>
+</section>
+
+<section id="menu" class="section">
+  <h2>Sample Menu</h2>
+  <div class="toolbar">
+    <div class="filters" role="group" aria-label="Filter menu">
+      <button class="filter active" data-filter="all">All</button>
+      <button class="filter" data-filter="high-protein">High Protein</button>
+      <button class="filter" data-filter="vegetarian">Vegetarian</button>
+      <button class="filter" data-filter="low-calorie">Low Calorie</button>
+    </div>
+    <input type="search" id="menuSearch" placeholder="Search dishes…" aria-label="Search dishes">
+  </div>
+  <div class="grid cards" id="menuGrid"></div>
+  <p class="muted" id="menuCount"></p>
+</section>
+
+<section id="plan" class="section alt">
+  <h2>Weekly Plan Builder</h2>
+  <p class="muted">Sample prices for practice only.</p>
+  <form id="planForm" class="panel">
+    <label>Meals per day
+      <select id="mealsPerDay"><option>1</option><option selected>2</option><option>3</option></select>
+    </label>
+    <label>Days per week
+      <select id="daysPerWeek"><option>3</option><option selected>5</option><option>7</option></select>
+    </label>
+    <label>Average price per meal (PKR, sample)
+      <input type="number" id="mealPrice" min="100" max="5000" value="650" required>
+    </label>
+    <label class="check"><input type="checkbox" id="delivery"> Add sample delivery (PKR 300/week)</label>
+    <button class="btn" type="submit">Calculate weekly cost</button>
+    <p class="result" id="planResult" aria-live="polite"></p>
+  </form>
+</section>
+
+<section id="how" class="section">
+  <h2>How It Works</h2>
+  <div class="grid cards">
+    <article><h3>1. Choose</h3><p>Pick dishes that match your goal from the sample menu.</p></article>
+    <article><h3>2. We Prep</h3><p>Meals are cooked, portioned and labelled (sample process).</p></article>
+    <article><h3>3. Heat &amp; Eat</h3><p>Reheat in minutes — no cooking, no washing up.</p></article>
+  </div>
+</section>
+
+<section id="cart" class="section alt">
+  <h2>Your Sample Cart</h2>
+  <div id="cartItems"><p class="muted">Your cart is empty. Add dishes from the menu above.</p></div>
+  <p class="result" id="cartTotal"></p>
+  <button class="btn" id="clearCart" type="button">Clear cart</button>
+</section>
+
+<section id="faq" class="section">
+  <h2>Frequently Asked Questions</h2>
+  <div class="accordion" id="faqList"></div>
+</section>
+
+<footer><p>TasteBox Meal Prep — practice project. All dishes, prices and details are sample data.</p></footer>
+<script src="script.js"></script>
+</body>
+</html>
